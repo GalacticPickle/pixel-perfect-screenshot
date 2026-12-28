@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack file routes and shared presentation in src/components; this keeps agency navigation consistent.
+- Store booking requests through a validated server function in Lovable Cloud, never browser storage; requests contain private contact details.

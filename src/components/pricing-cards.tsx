@@ -1,0 +1,4 @@
+import { Link } from '@tanstack/react-router';
+import { Check, ArrowUpRight } from 'lucide-react';
+import { packages } from '@/lib/site';
+export function PricingCards(){return <><div className="pricing-grid">{packages.map(p=><article key={p.name} className={`price-card ${p.name==='Advanced'?'featured-price':''}`}>{p.name==='Advanced'&&<span className="popular">THE SWEET SPOT</span>}<span className="package-name">{p.name}</span><h3>${p.price}<small> / one-time</small></h3><p>{p.description}</p><Link to="/booking" search={{package:p.name}} className={`button ${p.name==='Advanced'?'':'button-outline'}`}>Book a free preview <ArrowUpRight size={16}/></Link><div className="feature-list">{p.features.map(f=><div key={f}><Check size={15}/>{f}</div>)}</div></article>)}</div><p className="pricing-note">Straightforward pricing, no surprises. Domain, hosting, and ongoing maintenance are separate unless agreed otherwise.</p></>}
